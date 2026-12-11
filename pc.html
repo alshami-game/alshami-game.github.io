@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألعاب الكمبيوتر (PC) | الشامي للبلايستيشن</title>
+
+    <!-- الخطوط المعتمدة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ملف التنسيق المنفصل -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="pc">
+
+    <!-- حاوية المحتوى الأساسي (تُطبق عليها خاصية الـ Blur عند فتح التفاصيل أو السلة) -->
+    <div id="mainContent" class="main-wrapper">
+
+        <!-- الترويسة العلوية -->
+        <header class="site-header">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="شعار الشامي للبلايستيشن" class="brand-logo">
+                <div class="brand-text">
+                    <h1>الشامي</h1>
+                    <span>للبلايستيشن</span>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <!-- رابط مباشر لصفحة البحث المنفصلة -->
+                <a href="search.html" class="icon-btn search-trigger" aria-label="بحث عن لعبة">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </a>
+
+                <!-- زر واتساب السريع -->
+                <a href="https://wa.me/+963944650364" target="_blank" class="icon-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي لصفحة PC -->
+        <main class="home-main">
+            <div class="platform-banner">
+                <div class="platform-title-group">
+                    <a href="index.html" class="back-home-btn" aria-label="العودة للرئيسية">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <div>
+                        <h2>ألعاب الكمبيوتر (PC)</h2>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">تصفح واختر ألعابك المفضلة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة الألعاب (فارغة وتُملأ تلقائياً من games.json عبر script.js) -->
+            <section id="platformGamesGrid" class="games-grid" data-platform="pc"></section>
+        </main>
+
+        <!-- التذييل -->
+        <footer class="site-footer">
+            <p>&copy; جميع الحقوق محفوظة لـ الشامي للبلايستيشن</p>
+        </footer>
+
+    </div>
+
+
+    <!-- ==========================================
+         بطاقة تفاصيل اللعبة (Bottom Sheet - 3/4 الشاشة)
+         ========================================== -->
+    <div id="gameDetailsOverlay" class="details-overlay" aria-hidden="true">
+        <div class="details-sheet" role="dialog" aria-modal="true">
+            <button id="closeDetailsBtn" class="close-sheet-btn" aria-label="إغلاق التفاصيل">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="details-cover-wrapper">
+                <img id="detailCover" src="" alt="غلاف اللعبة" class="details-cover">
+            </div>
+
+            <div class="details-body">
+                <h2 id="detailTitle" class="details-title"></h2>
+                <hr class="details-divider">
+                <p id="detailDescription" class="details-description"></p>
+
+                <div class="details-meta">
+                    <div class="meta-size">
+                        <i class="fa-solid fa-hard-drive"></i>
+                        <span id="detailSize"></span>
+                    </div>
+                    <div id="detailTags" class="meta-tags"></div>
+                </div>
+            </div>
+
+            <div class="details-footer">
+                <button id="detailAddToCartBtn" class="primary-action-btn">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>إضافة إلى السلة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         زر السلة الدائري العائم + النافذة المنبثقة
+         ========================================== -->
+    <button id="cartFab" class="cart-fab" aria-label="سلة الطلبات">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartBadge" class="cart-badge">0</span>
+    </button>
+
+    <div id="cartModalOverlay" class="cart-modal-overlay" aria-hidden="true">
+        <div class="cart-modal" role="dialog" aria-modal="true">
+            <div class="cart-modal-header">
+                <h3><i class="fa-solid fa-cart-shopping"></i> سلة الطلبات</h3>
+                <button id="closeCartBtn" class="close-modal-btn" aria-label="إغلاق السلة">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="cart-items-list"></div>
+
+            <div class="cart-modal-footer">
+                <div class="cart-summary">
+                    <span>المحدد: <strong id="cartTotalCount">0</strong> ألعاب</span>
+                    <span>الحجم الإجمالي: <strong id="cartTotalSize">0 GB</strong></span>
+                </div>
+
+                <p class="response-notice">
+                    <i class="fa-regular fa-clock"></i> سيتم الرد عليك خلال ساعة بإذن الله
+                </p>
+
+                <div class="cart-actions">
+                    <button id="orderWhatsappBtn" class="btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> اطلب عبر واتساب
+                    </button>
+                    <div class="cart-secondary-actions">
+                        <button id="copyCartBtn" class="btn-secondary">
+                            <i class="fa-regular fa-copy"></i> نسخ القائمة
+                        </button>
+                        <button id="clearCartBtn" class="btn-danger">
+                            <i class="fa-regular fa-trash-can"></i> تفريغ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ملف البرمجة المنفصل -->
+    <script src="script.js"></script>
+</body>
+</html>

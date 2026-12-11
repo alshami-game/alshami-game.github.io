@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | الشامي للبلايستيشن</title>
+
+    <!-- الخطوط المعتمدة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ملفات التنسيق المنفصلة -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body data-page="admin">
+
+    <div class="main-wrapper">
+
+        <!-- الترويسة العلوية -->
+        <header class="site-header">
+            <a href="index.html" class="brand">
+                <img src="images/logo.webp" alt="شعار الشامي للبلايستيشن" class="brand-logo">
+                <div class="brand-text">
+                    <h1>لوحة الإدارة</h1>
+                    <span>الشامي للبلايستيشن</span>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <button id="openGithubSettingsBtn" class="icon-btn" title="إعدادات GitHub" aria-label="إعدادات GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </button>
+                <a href="index.html" class="icon-btn" title="عرض المتجر" aria-label="عرض المتجر">
+                    <i class="fa-solid fa-store"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="home-main admin-main">
+
+            <!-- شريط الإحصائيات السريعة -->
+            <section class="admin-stats">
+                <div class="stat-card">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <div>
+                        <span class="stat-label">إجمالي الألعاب</span>
+                        <strong id="statTotalGames">0</strong>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-tags"></i>
+                    <div>
+                        <span class="stat-label">التصنيفات</span>
+                        <strong id="statTotalCategories">0</strong>
+                    </div>
+                </div>
+                <div class="stat-card sync-card">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <div style="flex: 1;">
+                        <span class="stat-label">حالة المزامنة</span>
+                        <strong id="statSyncStatus" class="status-local">محلي</strong>
+                    </div>
+                    <label class="sync-toggle" title="تبديل بين المزامنة التلقائية واليدوية">
+                        <input type="checkbox" id="autoSyncToggle">
+                        <span class="toggle-slider"></span>
+                        <span id="syncModeLabel" class="toggle-text">يدوي</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- أزرار التبويب -->
+            <nav class="admin-tabs">
+                <button class="tab-btn active" data-tab="gamesTab">
+                    <i class="fa-solid fa-plus-circle"></i> إضافة / إدارة الألعاب
+                </button>
+                <button class="tab-btn" data-tab="categoriesTab">
+                    <i class="fa-solid fa-layer-group"></i> إدارة التصنيفات
+                </button>
+                <button class="tab-btn" data-tab="exportTab">
+                    <i class="fa-solid fa-file-export"></i> تصدير ومزامنة JSON
+                </button>
+            </nav>
+
+            <!-- ==========================================
+                 التبويب 1: إضافة وإدارة الألعاب
+                 ========================================== -->
+            <section id="gamesTab" class="admin-tab-content active">
+
+                <!-- نموذج إضافة / تعديل لعبة -->
+                <div class="admin-panel">
+                    <div class="panel-header">
+                        <h2 id="formTitle"><i class="fa-solid fa-gamepad"></i> إضافة لعبة جديدة</h2>
+                        <button id="cancelEditBtn" class="btn-secondary" hidden>
+                            <i class="fa-solid fa-xmark"></i> إلغاء التعديل
+                        </button>
+                    </div>
+
+                    <form id="gameForm" class="admin-form">
+                        <input type="hidden" id="editGameId">
+
+                        <div class="form-grid">
+                            <!-- اسم اللعبة -->
+                            <div class="form-group">
+                                <label for="gameTitle">اسم اللعبة *</label>
+                                <input type="text" id="gameTitle" placeholder="مثال: God of War III Remastered"
+                                    required>
+                            </div>
+
+                            <!-- الجهاز -->
+                            <div class="form-group">
+                                <label for="gamePlatform">الجهاز *</label>
+                                <select id="gamePlatform" required>
+                                    <option value="ps5">PlayStation 5 (PS5)</option>
+                                    <option value="ps4" selected>PlayStation 4 (PS4)</option>
+                                    <option value="ps3">PlayStation 3 (PS3)</option>
+                                    <option value="ps2">PlayStation 2 (PS2)</option>
+                                    <option value="pc">PC Games</option>
+                                </select>
+                            </div>
+
+                            <!-- الحجم -->
+                            <div class="form-group">
+                                <label for="gameSize">الحجم (GB) *</label>
+                                <input type="number" id="gameSize" step="0.1" min="0.1" placeholder="مثال: 44" required>
+                            </div>
+
+                            <!-- رفع الغلاف مع التحويل التلقائي لـ WebP -->
+                            <div class="form-group">
+                                <label for="gameCoverFile">غلاف اللعبة (يتحول تلقائياً إلى WebP)</label>
+                                <input type="file" id="gameCoverFile" accept="image/*">
+                                <input type="text" id="gameCoverPath"
+                                    placeholder="أو أدخل المسار يدوياً: images/covers/game.webp"
+                                    style="margin-top: 8px;">
+                            </div>
+                        </div>
+
+                        <!-- معاينة الغلاف -->
+                        <div id="coverPreviewBox" class="cover-preview-box" hidden>
+                            <img id="coverPreviewImg" src="" alt="معاينة الغلاف">
+                            <span id="coverPreviewInfo">جاهز بصيغة WebP</span>
+                        </div>
+
+                        <!-- الوصف -->
+                        <div class="form-group">
+                            <label for="gameDescription">وصف اللعبة</label>
+                            <textarea id="gameDescription" rows="3" placeholder="نبذة مختصرة عن اللعبة..."></textarea>
+                        </div>
+
+                        <!-- اختيار التصنيفات (الوسوم) -->
+                        <div class="form-group">
+                            <label>التصنيفات (الوسوم)</label>
+                            <div id="formTagsContainer" class="tags-selector">
+                                <!-- تُملأ تلقائياً من categories.json -->
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="saveGameBtn" class="primary-action-btn">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>حفظ اللعبة</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- قائمة الألعاب المضافة -->
+                <div class="admin-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-list"></i> الألعاب المسجلة</h2>
+                        <div class="list-filters">
+                            <input type="text" id="adminSearchInput" placeholder="بحث سريع...">
+                            <select id="adminPlatformFilter">
+                                <option value="all">كل الأجهزة</option>
+                                <option value="ps5">PS5</option>
+                                <option value="ps4">PS4</option>
+                                <option value="ps3">PS3</option>
+                                <option value="ps2">PS2</option>
+                                <option value="pc">PC</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="adminGamesList" class="admin-games-list">
+                        <!-- تُملأ تلقائياً بالـ JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 التبويب 2: إدارة التصنيفات (categories.json)
+                 ========================================== -->
+            <section id="categoriesTab" class="admin-tab-content">
+                <div class="admin-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-tags"></i> إدارة تصنيفات الألعاب</h2>
+                    </div>
+
+                    <form id="categoryForm" class="category-add-form">
+                        <input type="text" id="newCategoryInput"
+                            placeholder="أضف تصنيفاً جديداً (مثال: قصة، أكشن، معربة)..." required>
+                        <button type="submit" class="primary-action-btn">
+                            <i class="fa-solid fa-plus"></i> إضافة
+                        </button>
+                    </form>
+
+                    <div id="adminCategoriesList" class="admin-categories-list">
+                        <!-- تُملأ تلقائياً بالـ JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 التبويب 3: التصدير والمزامنة مع GitHub
+                 ========================================== -->
+            <section id="exportTab" class="admin-tab-content">
+                <div class="admin-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-cloud-arrow-up"></i> حفظ البيانات ونشرها</h2>
+                    </div>
+
+                    <div class="export-actions-grid">
+                        <button id="pushToGithubBtn" class="primary-action-btn">
+                            <i class="fa-brands fa-github"></i> رفع التعديلات إلى GitHub مباشرة
+                        </button>
+                        <button id="downloadGamesJsonBtn" class="btn-secondary">
+                            <i class="fa-solid fa-download"></i> تحميل games.json
+                        </button>
+                        <button id="downloadCategoriesJsonBtn" class="btn-secondary">
+                            <i class="fa-solid fa-download"></i> تحميل categories.json
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+         نافذة إعدادات الربط مع GitHub
+         ========================================== -->
+    <div id="githubModalOverlay" class="cart-modal-overlay" aria-hidden="true">
+        <div class="cart-modal" role="dialog" aria-modal="true">
+            <div class="cart-modal-header">
+                <h3><i class="fa-brands fa-github"></i> إعدادات الربط مع GitHub</h3>
+                <button id="closeGithubModalBtn" class="close-modal-btn" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="githubSettingsForm" class="admin-form" style="padding: 20px;">
+                <div class="form-group">
+                    <label for="ghOwner">اسم المستخدم (Username)</label>
+                    <input type="text" id="ghOwner" placeholder="مثال: alshami-game" required>
+                </div>
+                <div class="form-group">
+                    <label for="ghRepo">اسم المستودع (Repository)</label>
+                    <input type="text" id="ghRepo" placeholder="مثال: alshami-game.github.io" required>
+                </div>
+                <div class="form-group">
+                    <label for="ghBranch">الفرع (Branch)</label>
+                    <input type="text" id="ghBranch" value="main" required>
+                </div>
+                <div class="form-group">
+                    <label for="ghToken">رمز الوصول (Personal Access Token)</label>
+                    <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" required>
+                </div>
+
+                <button type="submit" class="primary-action-btn" style="margin-top: 10px;">
+                    <i class="fa-solid fa-check"></i> حفظ الإعدادات محلياً
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ملف البرمجة المنفصل للوحة الإدارة -->
+    <script src="admin.js"></script>
+</body>
+
+</html>

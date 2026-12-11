@@ -1,0 +1,1168 @@
+/* ==========================================
+   1. المتغيرات والأساسيات (Variables & Reset)
+   ========================================== */
+:root {
+    --bg-main: #0B0F19;
+    --bg-surface: #131A2A;
+    --bg-surface-light: #1B243B;
+    --bg-glass: rgba(19, 26, 42, 0.85);
+
+    --neon-blue: #00A8FF;
+    --neon-purple: #7B2CFF;
+    --neon-gradient: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0AEC0;
+    --text-muted: #64748B;
+
+    --whatsapp-green: #25D366;
+    --danger-red: #FF4757;
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 15% 10%, rgba(0, 168, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(123, 44, 255, 0.08) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: none;
+    color: inherit;
+}
+
+/* شريط التمرير المخصص */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-surface-light);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-blue);
+}
+
+/* ==========================================
+   2. الحاوية الرئيسية وتأثير التمويه (Blur)
+   ========================================== */
+.main-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: filter var(--transition), transform var(--transition);
+}
+
+/* يُضاف هذا الكلاس عبر JS عند فتح التفاصيل أو السلة */
+.main-wrapper.blurred {
+    filter: blur(8px) brightness(0.6);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ==========================================
+   3. الترويسة العلوية (Header)
+   ========================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 5%;
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    border-radius: 12px;
+    filter: drop-shadow(0 0 8px rgba(0, 168, 255, 0.4));
+}
+
+.brand-text h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.1;
+    background: var(--neon-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-text span {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    display: block;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.icon-btn:hover {
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 168, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.icon-btn.whatsapp-btn:hover {
+    border-color: var(--whatsapp-green);
+    color: var(--whatsapp-green);
+    box-shadow: 0 0 15px rgba(37, 211, 102, 0.25);
+}
+
+/* ==========================================
+   4. الصفحة الرئيسية وأزرار الأجهزة (Home)
+   ========================================== */
+.home-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 5% 90px;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-section h2 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(0, 168, 255, 0.3);
+}
+
+.hero-section p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.platform-card {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.platform-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--neon-gradient);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 0;
+}
+
+.platform-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.platform-card i {
+    font-size: 2.8rem;
+    color: var(--neon-blue);
+    transition: var(--transition);
+}
+
+.platform-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.platform-card span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 14px;
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.platform-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 12px 30px rgba(0, 168, 255, 0.2);
+}
+
+.platform-card:hover::before {
+    opacity: 0.12;
+}
+
+.platform-card:hover i {
+    transform: scale(1.1);
+    color: #FFFFFF;
+    filter: drop-shadow(0 0 12px var(--neon-blue));
+}
+
+.platform-card:hover span {
+    background: var(--neon-blue);
+    color: #0B0F19;
+    font-weight: 700;
+}
+
+/* ==========================================
+   5. صفحات الأجهزة وبطاقات الألعاب (Games Grid)
+   ========================================== */
+.platform-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.platform-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.back-home-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.back-home-btn:hover {
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+.games-grid,
+.search-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 18px;
+}
+
+/* بطاقة اللعبة النظيفة (بدون أزرار تصنيفات) */
+.game-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 168, 255, 0.5);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 15px rgba(0, 168, 255, 0.15);
+}
+
+.game-card-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: var(--bg-surface-light);
+    overflow: hidden;
+}
+
+.game-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.game-card:hover .game-card-cover img {
+    transform: scale(1.06);
+}
+
+.game-size-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(4px);
+    color: var(--neon-blue);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 168, 255, 0.3);
+}
+
+.game-card-info {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.game-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.card-add-btn {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 168, 255, 0.12);
+    border: 1px solid rgba(0, 168, 255, 0.35);
+    color: var(--neon-blue);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.card-add-btn:hover {
+    background: var(--neon-blue);
+    color: #0B0F19;
+}
+
+.card-add-btn.added {
+    background: rgba(37, 211, 102, 0.15);
+    border-color: var(--whatsapp-green);
+    color: var(--whatsapp-green);
+}
+
+/* ==========================================
+   6. واجهة البحث الكاملة (Full-Screen Search)
+   ========================================== */
+.search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(11, 15, 25, 0.97);
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 5%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: var(--transition);
+}
+
+.search-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    max-width: 1100px;
+    width: 100%;
+    margin-inline: auto;
+}
+
+.search-input-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-surface);
+    border: 1px solid rgba(0, 168, 255, 0.35);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    transition: var(--transition);
+}
+
+.search-input-box:focus-within {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 18px rgba(0, 168, 255, 0.25);
+}
+
+.search-input-box i {
+    color: var(--neon-blue);
+}
+
+.search-input-box input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.clear-input-btn {
+    color: var(--text-secondary);
+    padding: 4px;
+    transition: var(--transition);
+}
+
+.clear-input-btn:hover {
+    color: var(--danger-red);
+}
+
+.close-overlay-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: var(--transition);
+}
+
+.close-overlay-btn:hover {
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+/* فلاتر البحث */
+.search-filters {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.platform-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.filter-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--neon-blue);
+    color: var(--text-primary);
+}
+
+.filter-btn.active {
+    background: var(--neon-gradient);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(0, 168, 255, 0.35);
+}
+
+/* زر إظهار/إخفاء تصنيفات الألعاب */
+.genres-dropdown-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toggle-genres-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.toggle-genres-btn:hover,
+.toggle-genres-btn[aria-expanded="true"] {
+    border-color: var(--neon-purple);
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(123, 44, 255, 0.25);
+}
+
+.toggle-genres-btn .arrow-icon {
+    font-size: 0.78rem;
+    transition: transform var(--transition);
+}
+
+.toggle-genres-btn[aria-expanded="true"] .arrow-icon {
+    transform: rotate(180deg);
+}
+
+.genres-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.genres-container[hidden] {
+    display: none;
+}
+
+.genre-btn {
+    padding: 5px 13px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.genre-btn:hover {
+    border-color: var(--neon-purple);
+    color: #FFFFFF;
+}
+
+.genre-btn.active {
+    background: var(--neon-purple);
+    border-color: var(--neon-purple);
+    color: #FFFFFF;
+    box-shadow: 0 0 12px rgba(123, 44, 255, 0.4);
+}
+
+.search-results-grid {
+    flex: 1;
+    overflow-y: auto;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 30px;
+    align-content: start;
+}
+
+/* ==========================================
+   7. بطاقة تفاصيل اللعبة (Bottom Sheet 3/4)
+   ========================================== */
+.details-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.details-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.details-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    height: 75vh;
+    background: var(--bg-surface);
+    border-top: 2px solid var(--neon-blue);
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 168, 255, 0.25);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 0 22px 20px;
+}
+
+.details-overlay.active .details-sheet {
+    transform: translateY(0);
+}
+
+.close-sheet-btn {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    z-index: 5;
+    transition: var(--transition);
+}
+
+.close-sheet-btn:hover {
+    background: var(--danger-red);
+    color: #FFFFFF;
+}
+
+/* الغلاف البارز للأعلى بحواف نيون 5px */
+.details-cover-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: -65px;
+    margin-bottom: 14px;
+    pointer-events: none;
+}
+
+.details-cover {
+    width: 145px;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 5px solid var(--neon-blue);
+    box-shadow: 0 0 24px rgba(0, 168, 255, 0.55), 0 12px 25px rgba(0, 0, 0, 0.6);
+    background: var(--bg-main);
+}
+
+.details-body {
+    flex: 1;
+    overflow-y: auto;
+    padding-inline: 4px;
+}
+
+.details-title {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--neon-blue);
+    text-shadow: 0 0 12px rgba(0, 168, 255, 0.35);
+    margin-bottom: 10px;
+}
+
+.details-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(0, 168, 255, 0.5), rgba(123, 44, 255, 0.5), transparent);
+    margin-bottom: 14px;
+}
+
+.details-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 18px;
+}
+
+.details-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    background: rgba(11, 15, 25, 0.6);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: 14px;
+}
+
+.meta-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.meta-size i {
+    color: var(--neon-blue);
+}
+
+.meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 14px;
+    background: rgba(123, 44, 255, 0.16);
+    border: 1px solid rgba(123, 44, 255, 0.4);
+    color: #D8B4FE;
+}
+
+.details-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.primary-action-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: var(--radius-md);
+    background: var(--neon-gradient);
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(0, 168, 255, 0.35);
+    transition: var(--transition);
+}
+
+.primary-action-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.primary-action-btn.added {
+    background: var(--whatsapp-green);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+}
+
+/* ==========================================
+   8. زر السلة الدائري العائم + النافذة المنبثقة
+   ========================================== */
+.cart-fab {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 150;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--neon-gradient);
+    color: #FFFFFF;
+    font-size: 1.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(0, 168, 255, 0.45);
+    transition: var(--transition);
+}
+
+.cart-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(123, 44, 255, 0.6);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 12px;
+    background: var(--danger-red);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-main);
+}
+
+/* النافذة المنبثقة للسلة */
+.cart-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 350;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.cart-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    background: var(--bg-surface);
+    border: 1px solid rgba(0, 168, 255, 0.35);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.92);
+    transition: transform var(--transition);
+}
+
+.cart-modal-overlay.active .cart-modal {
+    transform: scale(1);
+}
+
+.cart-modal-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(11, 15, 25, 0.5);
+}
+
+.cart-modal-header h3 {
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--neon-blue);
+}
+
+.close-modal-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.close-modal-btn:hover {
+    background: var(--danger-red);
+    color: #FFFFFF;
+}
+
+.cart-items-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--text-muted);
+}
+
+.cart-empty i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(11, 15, 25, 0.55);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.cart-item-info h4 {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.cart-item-info span {
+    font-size: 0.78rem;
+    color: var(--neon-blue);
+}
+
+.remove-item-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 71, 87, 0.12);
+    color: var(--danger-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.remove-item-btn:hover {
+    background: var(--danger-red);
+    color: #FFFFFF;
+}
+
+.cart-modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color);
+    background: rgba(11, 15, 25, 0.65);
+}
+
+.cart-summary {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+.cart-summary strong {
+    color: #FFFFFF;
+}
+
+.response-notice {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--neon-blue);
+    background: rgba(0, 168, 255, 0.08);
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.cart-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-whatsapp {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--whatsapp-green);
+    color: #0B0F19;
+    font-size: 1rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-whatsapp:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.cart-secondary-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-secondary,
+.btn-danger {
+    padding: 9px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.btn-secondary {
+    background: var(--bg-surface-light);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+.btn-danger {
+    background: rgba(255, 71, 87, 0.12);
+    color: var(--danger-red);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+.btn-danger:hover {
+    background: var(--danger-red);
+    color: #FFFFFF;
+}
+
+/* ==========================================
+   9. التذييل والتنبيهات (Footer & Toast)
+   ========================================== */
+.site-footer {
+    text-align: center;
+    padding: 20px 5%;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.toast-notification {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 400;
+    background: var(--bg-surface-light);
+    border: 1px solid var(--neon-blue);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================
+   10. التجاوب مع الشاشات الصغيرة (Mobile)
+   ========================================== */
+@media (max-width: 600px) {
+    .games-grid,
+    .search-results-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .details-sheet {
+        height: 78vh;
+        padding: 0 16px 16px;
+    }
+
+    .details-cover {
+        width: 125px;
+        height: 170px;
+    }
+
+    .cart-fab {
+        width: 54px;
+        height: 54px;
+        bottom: 18px;
+        left: 18px;
+        font-size: 1.3rem;
+    }
+}
