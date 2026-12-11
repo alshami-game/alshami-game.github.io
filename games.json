@@ -1,5 +1,18 @@
 [
   {
+    "id": "1797022191783",
+    "title": "animaniacs",
+    "platform": "pc",
+    "size": 0.2,
+    "cover": "images/covers/animaniacs.webp",
+    "description": "",
+    "tags": [
+      "قديمة",
+      "خفيفة",
+      "أطفال وعائلي"
+    ]
+  },
+  {
     "id": "1797021214150",
     "title": "GTA V",
     "platform": "pc",
