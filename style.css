@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Chakra+Petch:ital,wght@1,700&family=Lalezar&display=swap');
+
 /* ==========================================
    1. المتغيرات والأساسيات (Variables & Reset)
    ========================================== */
@@ -5,7 +7,6 @@
     --bg-main: #0B0F19;
     --bg-surface: #131A2A;
     --bg-surface-light: #1B243B;
-    --bg-glass: rgba(19, 26, 42, 0.85);
 
     --neon-blue: #00A8FF;
     --neon-purple: #7B2CFF;
@@ -39,7 +40,7 @@ html {
 body {
     font-family: 'Cairo', sans-serif;
     background-color: var(--bg-main);
-    background-image: 
+    background-image:
         radial-gradient(circle at 15% 10%, rgba(0, 168, 255, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 85% 80%, rgba(123, 44, 255, 0.08) 0%, transparent 45%);
     background-attachment: fixed;
@@ -72,13 +73,16 @@ button {
     width: 6px;
     height: 6px;
 }
+
 ::-webkit-scrollbar-track {
     background: var(--bg-main);
 }
+
 ::-webkit-scrollbar-thumb {
     background: var(--bg-surface-light);
     border-radius: 10px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
     background: var(--neon-blue);
 }
@@ -90,7 +94,7 @@ button {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    transition: filter var(--transition), transform var(--transition);
+    transition: filter var(--transition);
 }
 
 /* يُضاف هذا الكلاس عبر JS عند فتح التفاصيل أو السلة */
@@ -133,7 +137,6 @@ button {
 
 .brand-text h1 {
     font-size: 1.35rem;
-    font-weight: 800;
     line-height: 1.1;
     background: var(--neon-gradient);
     -webkit-background-clip: text;
@@ -198,7 +201,6 @@ button {
 
 .hero-section h2 {
     font-size: clamp(1.7rem, 4vw, 2.5rem);
-    font-weight: 800;
     margin-bottom: 10px;
     text-shadow: 0 0 20px rgba(0, 168, 255, 0.3);
 }
@@ -241,7 +243,7 @@ button {
     z-index: 0;
 }
 
-.platform-card > * {
+.platform-card>* {
     position: relative;
     z-index: 1;
 }
@@ -1142,6 +1144,7 @@ button {
    10. التجاوب مع الشاشات الصغيرة (Mobile)
    ========================================== */
 @media (max-width: 600px) {
+
     .games-grid,
     .search-results-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1165,4 +1168,21 @@ button {
         left: 18px;
         font-size: 1.3rem;
     }
+}
+
+/* ==========================================
+   11. الخطوط المخصصة للعناوين والأجهزة
+   ========================================== */
+.brand-text h1,
+.hero-section h2,
+.platform-title-group h1,
+.platform-title-group h2 {
+    font-family: 'Lalezar', 'Cairo', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.platform-card h3 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-style: italic;
 }
