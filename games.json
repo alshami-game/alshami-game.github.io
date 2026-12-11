@@ -1,5 +1,17 @@
 [
   {
+    "id": "1797027374079",
+    "title": "ماريو",
+    "platform": "pc",
+    "size": 0.1,
+    "cover": "images/covers/ماريو.webp",
+    "description": "",
+    "tags": [
+      "قديمة",
+      "خفيفة"
+    ]
+  },
+  {
     "id": "1797027198544",
     "title": "النينجا أركيد",
     "platform": "pc",
@@ -7,7 +19,8 @@
     "cover": "images/covers/النينجا-أركيد.webp",
     "description": "",
     "tags": [
-      "خفيفة"
+      "خفيفة",
+      "قديمة"
     ]
   },
   {
