@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>البحث عن الألعاب | الشامي للبلايستيشن</title>
+    <title>ألعاب PlayStation 5 | الشامي للبلايستيشن</title>
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+
 
     <!-- الخطوط المعتمدة -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +19,8 @@
     <!-- ملف التنسيق المنفصل -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="search">
+
+<body data-page="ps5">
 
     <!-- حاوية المحتوى الأساسي (تُطبق عليها خاصية الـ Blur عند فتح التفاصيل أو السلة) -->
     <div id="mainContent" class="main-wrapper">
@@ -32,57 +36,35 @@
             </a>
 
             <div class="header-actions">
-                <!-- زر العودة للرئيسية -->
-                <a href="index.html" class="icon-btn" aria-label="العودة للرئيسية">
-                    <i class="fa-solid fa-house"></i>
+                <!-- رابط مباشر لصفحة البحث المنفصلة -->
+                <a href="search.html" class="icon-btn search-trigger" aria-label="بحث عن لعبة">
+                    <i class="fa-solid fa-magnifying-glass"></i>
                 </a>
 
                 <!-- زر واتساب السريع -->
-                <a href="https://wa.me/+963944650364" target="_blank" class="icon-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+                <a href="https://wa.me/+963944650364" target="_blank" class="icon-btn whatsapp-btn"
+                    aria-label="تواصل عبر واتساب">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
             </div>
         </header>
 
-        <!-- محتوى صفحة البحث -->
+        <!-- المحتوى الرئيسي لصفحة PS5 -->
         <main class="home-main">
-            <!-- شريط البحث -->
-            <section class="search-header" style="margin-bottom: 20px;">
-                <div class="search-input-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="globalSearchInput" placeholder="ابحث عن لعبة بالاسم..." autocomplete="off" autofocus>
-                    <button id="clearSearchBtn" class="clear-input-btn" aria-label="مسح البحث" hidden>
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+            <div class="platform-banner">
+                <div class="platform-title-group">
+                    <a href="index.html" class="back-home-btn" aria-label="العودة للرئيسية">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <div>
+                        <h2>ألعاب PlayStation 5</h2>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">تصفح واختر ألعابك المفضلة</span>
+                    </div>
                 </div>
-            </section>
+            </div>
 
-            <!-- فلاتر البحث (الأجهزة + زر تصنيفات الألعاب) -->
-            <section class="search-filters">
-                <!-- تصفية الأجهزة بأزرار مباشرة -->
-                <div class="platform-filters" id="searchPlatformFilters">
-                    <button class="filter-btn active" data-platform="all">الكل</button>
-                    <button class="filter-btn" data-platform="ps5">PS5</button>
-                    <button class="filter-btn" data-platform="ps4">PS4</button>
-                    <button class="filter-btn" data-platform="ps3">PS3</button>
-                    <button class="filter-btn" data-platform="ps2">PS2</button>
-                    <button class="filter-btn" data-platform="pc">PC</button>
-                </div>
-
-                <!-- زر إظهار/إخفاء تصنيفات الألعاب -->
-                <div class="genres-dropdown-wrapper">
-                    <button id="toggleGenresBtn" class="toggle-genres-btn" aria-expanded="false">
-                        <span><i class="fa-solid fa-sliders"></i> تصنيفات الألعاب</span>
-                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
-                    </button>
-
-                    <!-- حاوية أزرار التصنيفات (تُملأ تلقائياً من categories.json) -->
-                    <div id="genresContainer" class="genres-container" hidden></div>
-                </div>
-            </section>
-
-            <!-- شبكة نتائج البحث (فارغة وتُملأ ديناميكياً من games.json) -->
-            <section id="searchResults" class="search-results-grid"></section>
+            <!-- شبكة الألعاب (فارغة وتُملأ تلقائياً من games.json عبر script.js) -->
+            <section id="platformGamesGrid" class="games-grid" data-platform="ps5"></section>
         </main>
 
         <!-- التذييل -->
@@ -179,4 +161,5 @@
     <!-- ملف البرمجة المنفصل -->
     <script src="script.js"></script>
 </body>
+
 </html>
