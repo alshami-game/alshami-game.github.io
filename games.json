@@ -1,5 +1,30 @@
 [
   {
+    "id": "1797028145326",
+    "title": "الضفدع والشراغيف",
+    "platform": "pc",
+    "size": 0.1,
+    "cover": "images/covers/الضفدع-والشراغيف.webp",
+    "description": "",
+    "tags": [
+      "قديمة",
+      "خفيفة"
+    ]
+  },
+  {
+    "id": "1797027917619",
+    "title": "توم وجيري",
+    "platform": "pc",
+    "size": 0.1,
+    "cover": "images/covers/توم-وجيري.webp",
+    "description": "",
+    "tags": [
+      "خفيفة",
+      "قديمة",
+      "تقمص أدوار (RPG)"
+    ]
+  },
+  {
     "id": "1797027874012",
     "title": "سباق المجرة",
     "platform": "ps4",
