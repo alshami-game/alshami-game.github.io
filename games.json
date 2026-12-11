@@ -1,5 +1,16 @@
 [
   {
+    "id": "1797027198544",
+    "title": "النينجا أركيد",
+    "platform": "pc",
+    "size": 0.1,
+    "cover": "images/covers/النينجا-أركيد.webp",
+    "description": "",
+    "tags": [
+      "خفيفة"
+    ]
+  },
+  {
     "id": "1797026845569",
     "title": "تركيب الصور",
     "platform": "pc",
@@ -89,7 +100,7 @@
   {
     "id": "1797023756292",
     "title": "التقاط الالماس",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.1,
     "cover": "images/covers/التقاط-الالماس.webp",
     "description": "",
@@ -115,7 +126,7 @@
   {
     "id": "1797023441274",
     "title": "القرصان القط",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.1,
     "cover": "images/covers/القرصان-القط.webp",
     "description": "",
