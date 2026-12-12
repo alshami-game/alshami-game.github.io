@@ -2,7 +2,7 @@
   {
     "id": "1797034820577",
     "title": "المزرعة 2",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.2,
     "cover": "images/covers/المزرعة-2.webp",
     "description": "",
@@ -105,7 +105,7 @@
   {
     "id": "1797031991866",
     "title": "مديرة الفندق",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.1,
     "cover": "images/covers/مديرة-الفندق.webp",
     "description": "",
@@ -155,7 +155,7 @@
   {
     "id": "1797031082511",
     "title": "العاب فلاش",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.2,
     "cover": "images/covers/العاب-فلاش.webp",
     "description": "",
@@ -168,7 +168,7 @@
   {
     "id": "1797030673407",
     "title": "صياد ولكن دجاجة",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.1,
     "cover": "images/covers/صياد-ولكن-دجاجة.webp",
     "description": "",
@@ -207,7 +207,7 @@
   {
     "id": "1797030186631",
     "title": "دجاج الفضاء",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.1,
     "cover": "images/covers/دجاج-الفضاء.webp",
     "description": "",
@@ -292,7 +292,7 @@
   {
     "id": "1797027874012",
     "title": "سباق المجرة",
-    "platform": "ps4",
+    "platform": "pc",
     "size": 0.1,
     "cover": "images/covers/سباق-المجرة.webp",
     "description": "",
