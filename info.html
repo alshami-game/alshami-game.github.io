@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>الشامي بلايستيشن · ALSHAMI</title>
+
+  <!-- وسوم المعاينة عند مشاركة الرابط -->
+  <meta name="description" content="الشامي بلايستيشن (ALSHAMI) — صيانة • بيع وشراء • تنزيل ألعاب • تجميع صالات. للتواصل: 0944 650 364">
+  <meta property="og:title" content="الشامي بلايستيشن · ALSHAMI">
+  <meta property="og:description" content="صيانة • بيع وشراء • تنزيل ألعاب • تجميع صالات — جميع حساباتنا وروابط التواصل في مكان واحد.">
+  <meta property="og:image" content="https://fastupload.live/do.php?img=7383">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- أيقونة التبويب -->
+  <link rel="icon" type="image/png" href="https://fastupload.live/do.php?img=7383">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- خطوط Baloo Bhaijaan 2 للعناوين و Cairo للنصوص -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0A0E24;
+      --bg-purple: #1A103D;
+      --neon-cyan: #00E5FF;
+      --neon-magenta: #D926FF;
+      --chrome-silver: #C6D0DF;
+      --icy-white: #E6FAFF;
+      --card-bg: rgba(10, 14, 36, 0.78);
+      --glass: rgba(198, 208, 223, 0.05);
+      --glass-hover: rgba(198, 208, 223, 0.11);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      background: radial-gradient(circle at top right, var(--bg-purple) 0%, var(--bg-dark) 60%, #050714 100%);
+      color: var(--icy-white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 16px;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ============ خلفية النيون المزدوجة ============ */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.45;
+      animation: floatOrb 16s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* توهّج سماوي نيون من الجانب الأيمن */
+    .bg-orb.cyan {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+      top: -12%;
+      right: -12%;
+    }
+
+    /* توهّج ماجنتا نيون من الجانب الأيسر */
+    .bg-orb.magenta {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, var(--neon-magenta) 0%, transparent 70%);
+      bottom: -14%;
+      left: -12%;
+      animation-delay: -6s;
+      animation-duration: 19s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -30px) scale(1.07); }
+    }
+
+    /* شبكة سايبر بانك خفيفة */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.07;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 38, 255, 0.25) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    /* أيقونات أزرار بلايستيشن عائمة في الخلفية */
+    .ps-symbols {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      font-family: 'Baloo Bhaijaan 2', sans-serif;
+    }
+
+    .ps-symbol {
+      position: absolute;
+      font-size: 2rem;
+      font-weight: 800;
+      opacity: 0.1;
+      user-select: none;
+    }
+
+    .ps-symbol.s1 { top: 12%; left: 10%; color: var(--neon-cyan); text-shadow: 0 0 14px var(--neon-cyan); }
+    .ps-symbol.s2 { top: 22%; right: 12%; color: var(--neon-magenta); text-shadow: 0 0 14px var(--neon-magenta); }
+    .ps-symbol.s3 { bottom: 18%; left: 14%; color: var(--neon-magenta); text-shadow: 0 0 14px var(--neon-magenta); }
+    .ps-symbol.s4 { bottom: 14%; right: 10%; color: var(--neon-cyan); text-shadow: 0 0 14px var(--neon-cyan); }
+
+    /* ============ الحاوية والبطاقة المعدنية ============ */
+    .main-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 465px;
+      animation: fadeInUp 0.65s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 28px;
+      padding: 38px 26px 30px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        -12px 0 35px rgba(217, 38, 255, 0.14),
+        12px 0 35px rgba(0, 229, 255, 0.14);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* إطار فضي كروم معدني مع انعكاس نيون مزدوج */
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--chrome-silver) 48%, var(--neon-magenta) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* زر المشاركة */
+    .share-btn {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(198, 208, 223, 0.08);
+      border: 1px solid rgba(198, 208, 223, 0.25);
+      color: var(--chrome-silver);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      z-index: 3;
+      font-size: 0.95rem;
+    }
+
+    .share-btn:hover {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--neon-cyan);
+      color: var(--icy-white);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+      transform: scale(1.08);
+    }
+
+    /* ============ الشعار الدائري الرسمي ============ */
+    .avatar-wrapper {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 18px;
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--neon-cyan), var(--chrome-silver), var(--neon-magenta), var(--chrome-silver), var(--neon-cyan));
+      animation: rotateRing 4.5s linear infinite;
+      filter: blur(2px);
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+    }
+
+    @keyframes rotateRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid var(--chrome-silver);
+      background: var(--bg-dark);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .avatar-wrapper:hover .avatar-img {
+      transform: scale(1.04);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+    }
+
+    /* ============ العنوان والهوية ============ */
+    .profile-name {
+      font-family: 'Baloo Bhaijaan 2', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--icy-white);
+      text-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+      margin-bottom: 2px;
+    }
+
+    .brand-en {
+      font-family: 'Baloo Bhaijaan 2', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--chrome-silver);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* شارات الخدمات الرسمية الأربع */
+    .services-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .service-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--icy-white);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(217, 38, 255, 0.12));
+      border: 1px solid rgba(198, 208, 223, 0.22);
+    }
+
+    .service-pill i {
+      font-size: 0.74rem;
+      color: var(--neon-cyan);
+    }
+
+    .service-pill:nth-child(even) i {
+      color: var(--neon-magenta);
+    }
+
+    /* شريط رقم التواصل */
+    .contact-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: rgba(10, 14, 36, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--icy-white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 6px;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.15);
+      transition: all var(--transition);
+    }
+
+    .contact-strip:hover {
+      border-color: var(--neon-magenta);
+      box-shadow: 0 0 20px rgba(217, 38, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .contact-strip i {
+      color: var(--neon-cyan);
+    }
+
+    /* ============ أزرار الروابط ============ */
+    .links-section {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid rgba(198, 208, 223, 0.16);
+      color: var(--icy-white);
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .link-btn .btn-icon {
+      font-size: 1.2rem;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 14, 36, 0.75);
+      border: 1px solid rgba(198, 208, 223, 0.18);
+      color: var(--icon-color, var(--neon-cyan));
+      transition: all var(--transition);
+      z-index: 2;
+    }
+
+    .link-btn .btn-text {
+      flex: 1;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .link-btn .btn-arrow {
+      font-size: 0.8rem;
+      opacity: 0.45;
+      transform: translateX(-4px);
+      transition: all var(--transition);
+      color: var(--chrome-silver);
+      z-index: 2;
+    }
+
+    .link-btn:hover {
+      background: var(--glass-hover);
+      border-color: var(--hover-border, var(--neon-cyan));
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px var(--glow-color, rgba(0, 229, 255, 0.28));
+      color: #ffffff;
+    }
+
+    .link-btn:hover .btn-icon {
+      border-color: var(--icon-color, var(--neon-cyan));
+      box-shadow: 0 0 12px var(--glow-color, rgba(0, 229, 255, 0.35));
+      transform: scale(1.06);
+    }
+
+    .link-btn:hover .btn-arrow {
+      opacity: 1;
+      color: var(--icy-white);
+      transform: translateX(0);
+    }
+
+    .link-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* تأثير التموج */
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 229, 255, 0.28);
+      transform: scale(0);
+      animation: rippleAnim 0.6s ease-out forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    .link-btn.stagger-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: staggerFadeIn 0.45s ease-out forwards;
+    }
+
+    @keyframes staggerFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* إشعار النسخ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(10, 14, 36, 0.96);
+      border: 1px solid var(--neon-cyan);
+      color: var(--icy-white);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 229, 255, 0.3);
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 99;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* الفوتر */
+    .footer-text {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--chrome-silver);
+      opacity: 0.75;
+    }
+
+    .footer-text span {
+      color: var(--neon-cyan);
+      font-family: 'Baloo Bhaijaan 2', sans-serif;
+      font-weight: 800;
+    }
+
+    /* تحسين الأداء والشكل على الموبايل */
+    @media (max-width: 500px) {
+      .bg-orb {
+        filter: blur(60px);
+        animation: none;
+      }
+      .profile-card {
+        padding: 32px 18px 24px;
+        border-radius: 22px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .profile-card::before { border-radius: 22px; }
+      .avatar-wrapper { width: 112px; height: 112px; }
+      .profile-name { font-size: 1.6rem; }
+      .service-pill { font-size: 0.74rem; padding: 4px 10px; }
+      .link-btn { padding: 12px 14px; font-size: 0.92rem; }
+      .link-btn .btn-icon { width: 34px; height: 34px; min-width: 34px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية النيون المزدوجة وشبكة الألعاب -->
+  <div class="bg-orbs">
+    <div class="bg-orb cyan"></div>
+    <div class="bg-orb magenta"></div>
+  </div>
+  <div class="cyber-grid"></div>
+  <div class="ps-symbols" aria-hidden="true">
+    <span class="ps-symbol s1">△</span>
+    <span class="ps-symbol s2">○</span>
+    <span class="ps-symbol s3">×</span>
+    <span class="ps-symbol s4">□</span>
+  </div>
+
+  <div class="main-container">
+    <div class="profile-card" id="profileCard">
+
+      <!-- زر مشاركة / نسخ الرابط -->
+      <button class="share-btn" id="shareBtn" title="مشاركة الصفحة" aria-label="مشاركة الصفحة">
+        <i class="fa-solid fa-share-nodes"></i>
+      </button>
+
+      <!-- الشعار الدائري الرسمي -->
+      <div class="avatar-wrapper" id="avatarWrapper">
+        <div class="avatar-ring"></div>
+        <!-- ضع رابط أو مسار الشعار الدائري الرسمي هنا -->
+        <img
+          class="avatar-img"
+          src="https://scontent-ist1-1.xx.fbcdn.net/v/t39.30808-1/981319646_122099756091601260_6369429424226060399_n.jpg?stp=dst-jpg_tt6&cstp=mx1844x1844&ctp=s200x200&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=iJbuI2m0to4Q7kNvwFipUSm&_nc_oc=AdpaSwGbA9b5COdorZVNlJOwNd_sNWriR8i4mMq_E6Ox2XY6-gkn6jd7GDkoq-cDduE&_nc_zt=24&_nc_ht=scontent-ist1-1.xx&_nc_gid=5TBK4C9Z6QUA6Iwo73fcog&_nc_ss=7b3a8&oh=00_AQZ6UD3wYsCrR2y5TCMaDsx1kQxdebAG1TVlKQLb03takA&oe=6B3AED95"
+          alt="شعار الشامي بلايستيشن"
+          id="avatarImg"
+          loading="eager"
+        >
+      </div>
+
+      <!-- اسم المتجر والهوية -->
+      <h1 class="profile-name">الشامي بلايستيشن</h1>
+      <div class="brand-en">ALSHAMI PLAYSTATION</div>
+
+      <!-- قائمة الخدمات الرسمية -->
+      <div class="services-badges">
+        <span class="service-pill"><i class="fa-solid fa-screwdriver-wrench"></i> صيانة</span>
+        <span class="service-pill"><i class="fa-solid fa-right-left"></i> بيع وشراء</span>
+        <span class="service-pill"><i class="fa-solid fa-gamepad"></i> تنزيل ألعاب</span>
+        <span class="service-pill"><i class="fa-solid fa-display"></i> تجميع صالات</span>
+      </div>
+
+      <!-- رقم التواصل الرسمي -->
+      <a href="tel:+963944650364" class="contact-strip">
+        <i class="fa-solid fa-phone-volume"></i>
+        <span dir="ltr">0944 650 364</span>
+      </a>
+
+      <!-- قسم الروابط -->
+      <div class="links-section">
+        <!-- 1. واتساب -->
+        <a href="https://wa.me/963944650364" target="_blank" rel="noopener" class="link-btn stagger-in" style="--icon-color: #25D366; --hover-border: #25D366; --glow-color: rgba(37, 211, 102, 0.32);">
+          <span class="btn-icon"><i class="fa-brands fa-whatsapp"></i></span>
+          <span class="btn-text">تواصل وحجز عبر واتساب</span>
+          <span class="btn-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <!-- 2. اتصال مباشر -->
+        <a href="tel:+963944650364" class="link-btn stagger-in" style="--icon-color: #00E5FF; --hover-border: #00E5FF; --glow-color: rgba(0, 229, 255, 0.32);">
+          <span class="btn-icon"><i class="fa-solid fa-phone"></i></span>
+          <span class="btn-text">اتصال مباشر</span>
+          <span class="btn-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <!-- 3. فيسبوك -->
+        <a href="https://facebook.com/alshami_playstation" target="_blank" rel="noopener" class="link-btn stagger-in" style="--icon-color: #1877F2; --hover-border: #1877F2; --glow-color: rgba(24, 119, 242, 0.32);">
+          <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
+          <span class="btn-text">صفحتنا على فيسبوك</span>
+          <span class="btn-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+
+        <a href="https://alshami-gami.github.io" target="_blank" rel="noopener" class="link-btn stagger-in" style="--icon-color: #c618f2; --hover-border: #c618f2; --glow-color: rgba(24, 119, 242, 0.32);">
+          <span class="btn-icon"><i class="fa fa-globe"></i></span>
+          <span class="btn-text">ألعاب الشامي بلايستيشن</span>
+          <span class="btn-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <!-- 4. إنستغرام (استبدل yourusername باسم حسابك)
+        <a href="https://instagram.com/yourusername" target="_blank" rel="noopener" class="link-btn stagger-in" style="--icon-color: #D926FF; --hover-border: #D926FF; --glow-color: rgba(217, 38, 255, 0.32);">
+          <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
+          <span class="btn-text">إنستغرام</span>
+          <span class="btn-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+        </a> -->
+
+        <!-- 5. تيليغرام (استبدل yourusername باسم حسابك)
+        <a href="https://t.me/yourusername" target="_blank" rel="noopener" class="link-btn stagger-in" style="--icon-color: #26A5E4; --hover-border: #26A5E4; --glow-color: rgba(38, 165, 228, 0.32);">
+          <span class="btn-icon"><i class="fa-brands fa-telegram"></i></span>
+          <span class="btn-text">تيليغرام</span>
+          <span class="btn-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+        </a> -->
+
+    <p class="footer-text"><span>ALSHAMI</span> · عالم البلايستيشن والألعاب</p>
+  </div>
+
+  <!-- إشعار نسخ الرابط -->
+  <div class="toast" id="toast">تم نسخ رابط الصفحة بنجاح!</div>
+
+  <script>
+    (function() {
+      const profileCard = document.getElementById('profileCard');
+      const avatarWrapper = document.getElementById('avatarWrapper');
+      const avatarImg = document.getElementById('avatarImg');
+      const shareBtn = document.getElementById('shareBtn');
+      const toast = document.getElementById('toast');
+      const linkButtons = document.querySelectorAll('.link-btn');
+
+      // 1. تأثير التموج والظهور المتدرج
+      linkButtons.forEach((btn, index) => {
+        btn.style.animationDelay = (index * 0.07) + 's';
+        btn.addEventListener('click', function(e) {
+          const oldRipple = this.querySelector('.ripple-effect');
+          if (oldRipple) oldRipple.remove();
+
+          const ripple = document.createElement('span');
+          ripple.classList.add('ripple-effect');
+          const rect = this.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          this.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove());
+        });
+      });
+
+      // 2. إمالة ثلاثية الأبعاد على الكمبيوتر
+      profileCard.addEventListener('mousemove', function(e) {
+        if (window.innerWidth <= 768) return;
+        const rect = this.getBoundingClientRect();
+        const rotateX = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -4.5;
+        const rotateY = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 4.5;
+        this.style.transform = `perspective(850px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+      });
+
+      profileCard.addEventListener('mouseleave', function() {
+        this.style.transform = 'perspective(850px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+
+      // 3. مشاركة أو نسخ الرابط
+      shareBtn.addEventListener('click', async function() {
+        const shareData = {
+          title: 'الشامي بلايستيشن · ALSHAMI',
+          text: 'صيانة • بيع وشراء • تنزيل ألعاب • تجميع صالات — 0944 650 364',
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          try { await navigator.share(shareData); } catch (err) {}
+        } else {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+          } catch (err) {
+            alert('انسخ الرابط من شريط العنوان');
+          }
+        }
+      });
+
+      // 4. نبض الشعار عند النقر
+      avatarWrapper.addEventListener('click', function() {
+        avatarImg.style.transform = 'scale(0.92)';
+        setTimeout(() => { avatarImg.style.transform = ''; }, 180);
+      });
+
+      // 5. صورة احتياطية
+      avatarImg.addEventListener('error', function() {
+        this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='75' cy='75' r='75' fill='%230A0E24'/%3E%3Ctext x='75' y='82' text-anchor='middle' fill='%2300E5FF' font-size='22' font-family='sans-serif' font-weight='bold'%3EALSHAMI%3C/text%3E%3C/svg%3E";
+      });
+    })();
+  </script>
+</body>
+</html>
