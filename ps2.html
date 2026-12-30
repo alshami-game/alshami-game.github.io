@@ -5,51 +5,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ألعاب PlayStation 2 | الشامي للبلايستيشن</title>
-    <link rel="icon" type="image/webp" href="images/logo.webp">
+    <meta name="description" content="استعرض ألعاب بلايستيشن 2 الكلاسيكية المتوفرة لدينا مع الصور والوصف والحجم.">
+    <meta name="theme-color" content="#080C15">
 
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="ألعاب PlayStation 2 | الشامي للبلايستيشن">
+    <meta property="og:description" content="استعرض ألعاب بلايستيشن 2 الكلاسيكية المتوفرة لدينا مع الصور والوصف والحجم.">
+    <meta property="og:image" content="https://alshami-game.github.io/images/og-preview.jpg">
+    <meta property="og:url" content="https://alshami-game.github.io/ps2.html">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- الخطوط المعتمدة -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- مكتبة الأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- ملف التنسيق المنفصل -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body data-page="ps2">
 
-    <!-- حاوية المحتوى الأساسي (تُطبق عليها خاصية الـ Blur عند فتح التفاصيل أو السلة) -->
     <div id="mainContent" class="main-wrapper">
 
-        <!-- الترويسة العلوية -->
         <header class="site-header">
-            <a href="index.html" class="brand">
-                <img src="images/logo.webp" alt="شعار الشامي للبلايستيشن" class="brand-logo">
+            <a href="index.html" class="brand" aria-label="الشامي للبلايستيشن - الرئيسية">
+                <img src="images/logo.webp" alt="شعار الشامي للبلايستيشن" class="brand-logo" width="46" height="46">
                 <div class="brand-text">
-                    <h1>الشامي</h1>
-                    <span>للبلايستيشن</span>
+                    <span class="brand-name">الشامي</span>
+                    <span class="brand-sub">للبلايستيشن</span>
                 </div>
             </a>
 
             <div class="header-actions">
-                <!-- رابط مباشر لصفحة البحث المنفصلة -->
-                <a href="search.html" class="icon-btn search-trigger" aria-label="بحث عن لعبة">
+                <a href="search.html" class="header-search-link" aria-label="بحث شامل في جميع الألعاب">
                     <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>بحث شامل</span>
                 </a>
-
-                <!-- زر واتساب السريع -->
-                <a href="https://wa.me/+963944650364" target="_blank" class="icon-btn whatsapp-btn"
+                <a href="https://wa.me/963944650364" target="_blank" rel="noopener noreferrer" class="icon-btn whatsapp-btn"
                     aria-label="تواصل عبر واتساب">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
             </div>
         </header>
 
-        <!-- المحتوى الرئيسي لصفحة PS2 -->
         <main class="home-main">
             <div class="platform-banner">
                 <div class="platform-title-group">
@@ -57,74 +58,117 @@
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                     <div>
-                        <h2>ألعاب PlayStation 2</h2>
-                        <span style="font-size: 0.85rem; color: var(--text-secondary);">تصفح واختر ألعابك المفضلة</span>
+                        <h1>ألعاب PlayStation 2</h1>
+                        <span class="platform-subtitle">تصفح واختر ألعابك المفضلة وأضفها للسلة</span>
                     </div>
                 </div>
+                <span id="platformResultsCount" class="results-count-pill">جارٍ التحميل...</span>
             </div>
 
-            <!-- شبكة الألعاب (فارغة وتُملأ تلقائياً من games.json عبر script.js) -->
-            <section id="platformGamesGrid" class="games-grid" data-platform="ps2"></section>
+            <!-- شريط البحث والفرز والتصنيفات السريعة داخل الجهاز -->
+            <section id="platformToolbar" class="catalog-toolbar" aria-label="أدوات البحث والتصفية" hidden>
+                <div class="toolbar-row">
+                    <div class="search-input-box">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="platformSearchInput" placeholder="ابحث ضمن ألعاب PlayStation 2..." autocomplete="off" aria-label="ابحث ضمن ألعاب PlayStation 2">
+                        <button type="button" id="clearPlatformSearchBtn" class="clear-input-btn" aria-label="مسح البحث" hidden>
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="sort-select-wrap">
+                        <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+                        <select id="platformSortSelect" class="sort-select" aria-label="ترتيب الألعاب">
+                            <option value="newest">الأحدث إضافة</option>
+                            <option value="size-asc">الأصغر حجماً</option>
+                            <option value="size-desc">الأكبر حجماً</option>
+                            <option value="title-asc">الاسم (أ - ي)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="platformQuickTags" class="quick-tags-bar" aria-label="تصفية حسب التصنيف" hidden></div>
+            </section>
+
+            <section id="platformGamesGrid" class="games-grid" data-platform="ps2" aria-live="polite"></section>
         </main>
 
-        <!-- التذييل -->
         <footer class="site-footer">
-            <p>&copy; جميع الحقوق محفوظة لـ الشامي للبلايستيشن</p>
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <img src="images/logo.webp" alt="" width="30" height="30">
+                    <span>الشامي للبلايستيشن</span>
+                </div>
+                <nav class="footer-links" aria-label="روابط سريعة">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="ps4.html">PS4</a>
+                    <a href="pc.html">PC</a>
+                    <a href="search.html">البحث الشامل</a>
+                    <a href="https://wa.me/963944650364" target="_blank" rel="noopener noreferrer">واتساب</a>
+                </nav>
+                <p>&copy; جميع الحقوق محفوظة لـ الشامي للبلايستيشن</p>
+            </div>
         </footer>
 
     </div>
 
-
-    <!-- ==========================================
-         بطاقة تفاصيل اللعبة (Bottom Sheet - 3/4 الشاشة)
-         ========================================== -->
+    <!-- بطاقة تفاصيل اللعبة -->
     <div id="gameDetailsOverlay" class="details-overlay" aria-hidden="true">
-        <div class="details-sheet" role="dialog" aria-modal="true">
-            <button id="closeDetailsBtn" class="close-sheet-btn" aria-label="إغلاق التفاصيل">
+        <div class="details-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <button type="button" id="closeDetailsBtn" class="close-sheet-btn" aria-label="إغلاق التفاصيل">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
             <div class="details-cover-wrapper">
-                <img id="detailCover" src="" alt="غلاف اللعبة" class="details-cover">
+                <img id="detailCover" src="images/placeholder.webp" alt="غلاف اللعبة" class="details-cover">
             </div>
 
             <div class="details-body">
                 <h2 id="detailTitle" class="details-title"></h2>
+
+                <div class="details-pills-row">
+                    <span class="detail-pill">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span id="detailPlatform" class="ltr-num"></span>
+                    </span>
+                    <span class="detail-pill">
+                        <i class="fa-solid fa-hard-drive"></i>
+                        <span id="detailSize" class="ltr-num"></span>
+                    </span>
+                </div>
+
                 <hr class="details-divider">
                 <p id="detailDescription" class="details-description"></p>
 
                 <div class="details-meta">
-                    <div class="meta-size">
-                        <i class="fa-solid fa-hard-drive"></i>
-                        <span id="detailSize"></span>
-                    </div>
+                    <span class="details-meta-label">التصنيفات (اضغط للتصفية)</span>
                     <div id="detailTags" class="meta-tags"></div>
                 </div>
             </div>
 
             <div class="details-footer">
-                <button id="detailAddToCartBtn" class="primary-action-btn">
+                <button type="button" id="detailAddToCartBtn" class="primary-action-btn">
                     <i class="fa-solid fa-cart-plus"></i>
                     <span>إضافة إلى السلة</span>
+                </button>
+                <button type="button" id="shareGameBtn" class="share-game-btn" aria-label="نسخ أو مشاركة رابط اللعبة" title="مشاركة اللعبة">
+                    <i class="fa-solid fa-share-nodes"></i>
                 </button>
             </div>
         </div>
     </div>
 
-
-    <!-- ==========================================
-         زر السلة الدائري العائم + النافذة المنبثقة
-         ========================================== -->
-    <button id="cartFab" class="cart-fab" aria-label="سلة الطلبات">
+    <!-- زر السلة العائم + نافذة السلة -->
+    <button type="button" id="cartFab" class="cart-fab" aria-label="فتح سلة الطلبات">
         <i class="fa-solid fa-cart-shopping"></i>
         <span id="cartBadge" class="cart-badge">0</span>
     </button>
 
     <div id="cartModalOverlay" class="cart-modal-overlay" aria-hidden="true">
-        <div class="cart-modal" role="dialog" aria-modal="true">
+        <div class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartModalHeading">
             <div class="cart-modal-header">
-                <h3><i class="fa-solid fa-cart-shopping"></i> سلة الطلبات</h3>
-                <button id="closeCartBtn" class="close-modal-btn" aria-label="إغلاق السلة">
+                <h2 id="cartModalHeading"><i class="fa-solid fa-cart-shopping"></i> سلة الطلبات</h2>
+                <button type="button" id="closeCartBtn" class="close-modal-btn" aria-label="إغلاق السلة">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -132,9 +176,11 @@
             <div id="cartItemsContainer" class="cart-items-list"></div>
 
             <div class="cart-modal-footer">
+                <input type="text" id="cartNoteInput" class="cart-note-input" placeholder="ملاحظة اختيارية (مثلاً: نوع جهازك أو السعة المتوفرة)" maxlength="160" aria-label="ملاحظة اختيارية للطلب">
+
                 <div class="cart-summary">
-                    <span>المحدد: <strong id="cartTotalCount">0</strong> ألعاب</span>
-                    <span>الحجم الإجمالي: <strong id="cartTotalSize">0 GB</strong></span>
+                    <span>المحدد: <strong id="cartTotalCountText">لا توجد ألعاب</strong></span>
+                    <span>الحجم الإجمالي: <strong id="cartTotalSize" class="ltr-num">0 GB</strong></span>
                 </div>
 
                 <p class="response-notice">
@@ -142,14 +188,14 @@
                 </p>
 
                 <div class="cart-actions">
-                    <button id="orderWhatsappBtn" class="btn-whatsapp">
+                    <button type="button" id="orderWhatsappBtn" class="btn-whatsapp" disabled>
                         <i class="fa-brands fa-whatsapp"></i> اطلب عبر واتساب
                     </button>
                     <div class="cart-secondary-actions">
-                        <button id="copyCartBtn" class="btn-secondary">
+                        <button type="button" id="copyCartBtn" class="btn-secondary" disabled>
                             <i class="fa-regular fa-copy"></i> نسخ القائمة
                         </button>
-                        <button id="clearCartBtn" class="btn-danger">
+                        <button type="button" id="clearCartBtn" class="btn-danger" disabled>
                             <i class="fa-regular fa-trash-can"></i> تفريغ
                         </button>
                     </div>
@@ -158,7 +204,6 @@
         </div>
     </div>
 
-    <!-- ملف البرمجة المنفصل -->
     <script src="script.js"></script>
 </body>
 

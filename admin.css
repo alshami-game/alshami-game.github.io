@@ -226,8 +226,9 @@
     border-radius: var(--radius-md);
 }
 
-.cover-preview-box[hidden] {
-    display: none;
+.cover-preview-box[hidden],
+.btn-secondary[hidden] {
+    display: none !important;
 }
 
 .cover-preview-box img {
